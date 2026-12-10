@@ -1579,7 +1579,7 @@ class HarviaFenix extends utils.Adapter {
      * Updates both the legacy `online` state (`indicator.reachable`) and the
      * inverted `unreach` state (`indicator.maintenance.unreach`) in sync.
      *
-     * @param isOnline
+     * @param isOnline - Whether the sauna control unit is online.
      */
     async setOnlineState(isOnline) {
         await this.setState('online', isOnline, true);

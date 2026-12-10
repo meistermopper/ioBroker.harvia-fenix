@@ -236,6 +236,8 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
+
+### 1.3.0 (2026-12-10)
 * (meistermopper) Datenpunkt unreach (indicator.maintenance.unreach) ergänzt (#108)
 * (meistermopper) Dependency-Overrides für Dependabot-Alerts aktualisiert
 * (meistermopper) node-forge Override auf ^1.4.3 aktualisiert (Dependabot)
@@ -259,12 +261,6 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ### 1.1.1 (2026-09-21)
 * (meistermopper) Flackern von remoteControl bei Push-Messwert-Updates behoben
 * (meistermopper) Standard-Zuordnung fuer activeProfile (0=mild, 1=cozy, 2=hot) dokumentiert
-
-### 1.1.0 (2026-09-17)
-* (meistermopper) Events & Safety Hub mit eigenem events-Channel und Datenpunkten
-* (meistermopper) Sicherheits-Erkennung, Alarm-Indikatoren und Ereignisverlauf hinzugefügt
-* (meistermopper) Endpunkt activeProfile auf PATCH /devices/profile korrigiert
-* (meistermopper) Saunaprofile (profiles, activeProfile) in Dokumentation erlaeutert
 
 [Ältere Einträge können hier gefunden werden](CHANGELOG_OLD.md)
 

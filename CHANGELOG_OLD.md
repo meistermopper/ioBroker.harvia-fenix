@@ -1,4 +1,10 @@
 # Older changes
+## 1.1.0 (2026-09-17)
+* (meistermopper) Add Events & Safety Hub with dedicated events channel and states
+* (meistermopper) Add safety trip detection, alarm indicators, and sliding history
+* (meistermopper) Fix activeProfile endpoint to use PATCH /devices/profile per API spec
+* (meistermopper) Document profiles and activeProfile switching behavior in README
+
 ## 1.0.0 (2026-09-17)
 * (meistermopper) Add AWS AppSync WebSocket real-time push client
 * (meistermopper) Add token refresh via /auth/refresh using refreshToken

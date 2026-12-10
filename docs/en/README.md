@@ -234,7 +234,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ---
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.3.0 (2026-12-10)
 * (meistermopper) Add unreach state (indicator.maintenance.unreach) (#108)
 * (meistermopper) Update dependency overrides for Dependabot security alerts
 * (meistermopper) Update node-forge override to ^1.4.3 (Dependabot alerts)
@@ -258,12 +258,6 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ### 1.1.1 (2026-09-21)
 * (meistermopper) Fix remoteControl flapping on push measurement updates
 * (meistermopper) Document activeProfile standard index mapping (0=mild, 1=cozy, 2=hot)
-
-### 1.1.0 (2026-09-17)
-* (meistermopper) Add Events & Safety Hub with dedicated events channel and states
-* (meistermopper) Add safety trip detection, alarm indicators, and sliding history
-* (meistermopper) Fix activeProfile endpoint to use PATCH /devices/profile per API spec
-* (meistermopper) Document profiles and activeProfile switching behavior in README
 
 [Older changelog entries](../../CHANGELOG_OLD.md)
 
