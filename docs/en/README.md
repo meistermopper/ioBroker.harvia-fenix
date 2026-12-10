@@ -121,6 +121,7 @@ The adapter maps your sauna's cloud states into structured ioBroker datapoints u
 | `info.heatingAnomalyDesc` | string | `text` | Read-only | Human-readable diagnostic description and recommended troubleshooting steps. |
 | `estimatedHeatingTimeRemaining` | number | `value.interval` | Read-only | Estimated remaining heating time in minutes until target temperature is reached (`min`). |
 | `online` | boolean | `indicator.reachable` | Read-only | Connection state of the control unit to the cloud. |
+| `unreach` | boolean | `indicator.maintenance.unreach` | Read-only | Inverted reachability state (`true` when offline) for ioBroker type-detector / Matter / IoT. |
 | `doorSafety` | boolean | `indicator.safety` | Read-only | Safety loop status (e.g., `true` if the door is secure / safe to run). |
 | `remoteControl` | boolean | `indicator` | Read-only | Remote start readiness status. If `false`, starting the heater remotely (via the adapter) is blocked. |
 | `errorMsg` | string | `text` | Read-only | Current error messages or status text from the heater. |
@@ -234,6 +235,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (meistermopper) Add unreach state (indicator.maintenance.unreach) (#108)
 * (meistermopper) Update dependency overrides for Dependabot security alerts
 * (meistermopper) Update node-forge override to ^1.4.3 (Dependabot alerts)
 * (meistermopper) Add Weblate translation badge to README and sync German i18n

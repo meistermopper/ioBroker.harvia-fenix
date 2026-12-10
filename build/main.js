@@ -157,6 +157,18 @@ class HarviaFenix extends utils.Adapter {
             },
             native: {},
         });
+        await this.setObjectNotExistsAsync('unreach', {
+            type: 'state',
+            common: {
+                role: 'indicator.maintenance.unreach',
+                name: 'Device unreachable',
+                type: 'boolean',
+                read: true,
+                write: false,
+                def: true,
+            },
+            native: {},
+        });
         // Subscribe to writable states
         this.subscribeStates('heatOn');
         this.subscribeStates('lightOn');
@@ -169,7 +181,7 @@ class HarviaFenix extends utils.Adapter {
         const maxTemp = typeof this.config.maxTemp === 'number' ? this.config.maxTemp : MAX_TARGET_TEMP;
         const defaultMaxDuration = typeof this.config.maxDuration === 'number' ? this.config.maxDuration : 360;
         // CLEAN START: Reset all status values to 'false' on startup
-        await this.setState('online', false, true);
+        await this.setOnlineState(false);
         await this.setState('heatOn', false, true);
         await this.setState('lightOn', false, true);
         await this.setState('fanOn', false, true);
@@ -585,7 +597,7 @@ class HarviaFenix extends utils.Adapter {
                         for (const [key, val] of Object.entries(attributes)) {
                             switch (key) {
                                 case 'connected':
-                                    await this.setState('online', HarviaFenix.isTrue(val), true);
+                                    await this.setOnlineState(HarviaFenix.isTrue(val));
                                     break;
                                 case 'stats.totalSessions.C1':
                                     {
@@ -728,7 +740,7 @@ class HarviaFenix extends utils.Adapter {
             // Avoid flapping: only set to offline if it's currently online
             const currentOnline = await this.getStateAsync('online');
             if (currentOnline?.val !== false) {
-                await this.setState('online', false, true);
+                await this.setOnlineState(false);
             }
         }
         finally {
@@ -951,10 +963,10 @@ class HarviaFenix extends utils.Adapter {
         }
         // Online status: from deviceState connectionState or statusPayload online flag
         if (deviceState?.connectionState?.connected !== undefined) {
-            await this.setState('online', !!deviceState.connectionState.connected, true);
+            await this.setOnlineState(!!deviceState.connectionState.connected);
         }
         else if (statusPayload.online !== undefined) {
-            await this.setState('online', HarviaFenix.isTrue(statusPayload.online), true);
+            await this.setOnlineState(HarviaFenix.isTrue(statusPayload.online));
         }
         // --- NOTIFICATION LOGIC ---
         const heatOnState = await this.getStateAsync('heatOn');
@@ -1563,6 +1575,16 @@ class HarviaFenix extends utils.Adapter {
             callback();
         }
     };
+    /**
+     * Updates both the legacy `online` state (`indicator.reachable`) and the
+     * inverted `unreach` state (`indicator.maintenance.unreach`) in sync.
+     *
+     * @param isOnline
+     */
+    async setOnlineState(isOnline) {
+        await this.setState('online', isOnline, true);
+        await this.setState('unreach', !isOnline, true);
+    }
     /**
      * Formats a Date object to "HH:mm" in local time.
      *

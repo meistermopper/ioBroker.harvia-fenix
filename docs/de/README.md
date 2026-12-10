@@ -121,6 +121,7 @@ Danach steuert das Gast-Konto die Sauna dauerhaft und zuverlässig an!
 | `info.heatingAnomalyDesc` | string | `text` | Nur Lesen | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen oder Benachrichtigungen. |
 | `estimatedHeatingTimeRemaining` | number | `value.interval` | Nur Lesen | Geschätzte verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`). |
 | `online` | boolean | `indicator.reachable` | Nur Lesen | Verbindungsstatus der Steuereinheit zur Cloud. |
+| `unreach` | boolean | `indicator.maintenance.unreach` | Nur Lesen | Invertierter Erreichbarkeitsstatus (`true` wenn offline) für ioBroker type-detector / Matter / IoT. |
 | `doorSafety` | boolean | `indicator.safety` | Nur Lesen | Status der Türsicherung (z. B. `true`, wenn die Tür sicher geschlossen ist). |
 | `remoteControl` | boolean | `indicator` | Nur Lesen | Status der Fernstart-Bereitschaft. Wenn `false`, ist das Starten des Ofens aus der Ferne (über den Adapter) blockiert. |
 | `errorMsg` | string | `text` | Nur Lesen | Aktuelle Fehlermeldungen oder Statustexte des Ofens. |
@@ -235,6 +236,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
+* (meistermopper) Datenpunkt unreach (indicator.maintenance.unreach) ergänzt (#108)
 * (meistermopper) Dependency-Overrides für Dependabot-Alerts aktualisiert
 * (meistermopper) node-forge Override auf ^1.4.3 aktualisiert (Dependabot)
 * (meistermopper) Weblate-Badge in README ergänzt und deutsche i18n synchronisiert
