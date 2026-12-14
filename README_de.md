@@ -236,6 +236,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
+* (meistermopper) macos-latest CI-Runner temporär deaktiviert (linux/win32)
 * (meistermopper) Workflow-Concurrency an Repochecker angepasst (W3009, #110)
 
 ### 1.3.0 (2026-12-10)
