@@ -236,7 +236,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
-* (meistermopper) @iobroker/dev-server auf 0.9.1 aktualisiert, patch-ps-tree entfernt
+* (meistermopper) @iobroker/dev-server auf 0.9.2 aktualisiert, patch-ps-tree entfernt
 * (meistermopper) macos-latest CI-Runner temporär deaktiviert (linux/win32)
 * (meistermopper) Workflow-Concurrency an Repochecker angepasst (W3009, #110)
 
